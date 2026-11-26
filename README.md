@@ -5,7 +5,6 @@ Aplicativo desktop simples feito com Python e Tkinter para registrar obras de ar
 - Cria o banco de dados local automaticamente (atelier.db).
 - Permite cadastrar novas obras de arte (título, artista, ano, técnica e valor).
 - Exibe as obras cadastradas na tela.
-- 
 ## Como usar?
 - Baixe o repositóro.
 - Execute o programa:
