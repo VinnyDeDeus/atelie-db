@@ -6,9 +6,12 @@ Aplicativo desktop simples feito com Python e Tkinter para registrar obras de ar
 - Permite cadastrar novas obras de arte (título, artista, ano, técnica e valor).
 - Exibe as obras cadastradas na tela.
 ## Como usar?
-- Baixe o repositóro: https://github.com/VinnyDeDeus/atelie-db/archive/refs/heads/main.zip
-- Extraia o arquivo ZIP.
-- Execute o programa:
-```bat
-    python app.py
-```
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com
+   cd atelie-db
+   ```
+2. Execute a aplicação:
+   ```bash
+   python app.py
+   ```
