@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ateliê de Arte — Sistema de Banco de Dados</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.4; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    section { border: 1px solid #ccc; padding: 14px; border-radius: 6px; margin-bottom: 20px; }
+    label { display: block; margin-top: 8px; font-weight: bold; }
+    input, select, button { margin-top: 4px; padding: 6px; width: 100%; box-sizing: border-box; }
+    select[multiple] { min-height: 90px; }
+    button { cursor: pointer; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    #mensagem { padding: 10px; margin-bottom: 16px; border-radius: 4px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Ateliê de Arte</h1>
+  <div id="mensagem"></div>
+
+  <div class="grid">
+    <section>
+      <h2>Novo Artista</h2>
+      <form id="form-artista">
+        <label for="nome-artista">Nome
+          <input id="nome-artista" type="text" name="nome" required />
+        </label>
+        <label for="contato-artista">Contato
+          <input id="contato-artista" type="text" name="contato" required />
+        </label>
+        <button type="submit">Salvar Artista</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Novo Cliente</h2>
+      <form id="form-cliente">
+        <label for="nome-cliente">Nome
+          <input id="nome-cliente" type="text" name="nome" required />
+        </label>
+        <label for="contato-cliente">Contato
+          <input id="contato-cliente" type="text" name="contato" required />
+        </label>
+        <button type="submit">Salvar Cliente</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Nova Obra</h2>
+      <form id="form-obra">
+        <label for="titulo-obra">Título
+          <input id="titulo-obra" type="text" name="titulo" required />
+        </label>
+        <label for="ano-obra">Ano de criação
+          <input id="ano-obra" type="number" name="ano_criacao" required />
+        </label>
+        <label for="status-obra">Estado
+          <select id="status-obra" name="status">
+            <option value="Disponível">Disponível</option>
+            <option value="Em restauração">Em restauração</option>
+            <option value="Não disponível">Não disponível</option>
+          </select>
+        </label>
+        <label for="select-artista">Artista
+          <select name="id_artista" id="select-artista" required></select>
+        </label>
+        <button type="submit">Salvar Obra</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2>Registrar Venda</h2>
+      <form id="form-venda">
+        <label for="data-venda">Data da venda
+          <input id="data-venda" type="date" name="data_venda" required />
+        </label>
+        <label for="select-cliente">Cliente
+          <select name="id_cliente" id="select-cliente" required></select>
+        </label>
+        <label for="select-obra-venda">Obra(s)
+          <select name="id_obra" id="select-obra-venda" required></select>
+        </label>
+        <button type="submit">Confirmar Venda</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Registrar Restauro</h2>
+      <form id="form-restauracao">
+        <label for="data-rest">Data do restauro
+          <input id="data-rest" type="date" name="data_rest" required />
+        </label>
+        <label for="select-obra-rest">Obra
+          <select name="id_obra" id="select-obra-rest" required></select>
+        </label>
+        <button type="submit">Confirmar Restauro</button>
+      </form>
+    </section>
+  </div>
+
+  <section>
+    <h2>Consulta de Obras</h2>
+    <form id="form-filtro" class="grid">
+      <label for="filtro-titulo">Título
+        <input type="text" name="titulo" id="filtro-titulo" placeholder="Pesquisar por título..." />
+      </label>
+      <label for="filtro-status">Estado
+        <select name="status" id="filtro-status">
+          <option value="">Todos</option>
+          <option value="Disponível">Disponível</option>
+          <option value="Em restauração">Em restauração</option>
+          <option value="Não disponível">Não disponível</option>
+        </select>
+      </label>
+      <div style="display: flex; align-items: end;">
+        <button type="submit">Consultar</button>
+      </div>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Ano</th>
+          <th>Estado</th>
+          <th>Artista</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-obras"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Vendas e Restauros Registrados</h2>
+    <h3>Vendas</h3>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Data</th><th>Cliente</th><th>Obra(s)</th></tr>
+      </thead>
+      <tbody id="tabela-vendas"></tbody>
+    </table>
+
+    <h3>Restauros</h3>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Data</th><th>Obra</th><th>Artista</th></tr>
+      </thead>
+      <tbody id="tabela-restauracoes"></tbody>
+    </table>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
