@@ -52,7 +52,7 @@ async function iniciarBancoEServidor() {
   }
 }
 
-// Listar artistas e clientes para os formulários
+// Listar artistas e clientes
 app.get('/api/apoio', async (req, res) => {
   try {
     const artistas = await allSql('SELECT id_artista, nome, contato FROM Artista ORDER BY nome');
@@ -101,7 +101,7 @@ app.post('/api/clientes', async (req, res) => {
   }
 });
 
-// Consultar obras com JOIN em Artista e filtros
+// Consultar obras
 app.get('/api/obras', async (req, res) => {
   try {
     const titulo = (req.query.titulo || '').trim();
@@ -153,7 +153,7 @@ app.post('/api/obras', async (req, res) => {
   }
 });
 
-// Registrar venda e vincular obra(s) via Obra.id_venda
+// Registrar venda
 app.post('/api/vendas', async (req, res) => {
   try {
     const { data_venda, id_cliente, id_obra } = req.body;
@@ -191,7 +191,7 @@ app.post('/api/vendas', async (req, res) => {
   }
 });
 
-// Registrar restauro e atualizar status da obra para 'Em restauração'
+// Registrar restauro
 app.post('/api/restauracoes', async (req, res) => {
   try {
     const { data_rest, id_obra } = req.body;
@@ -221,7 +221,7 @@ app.post('/api/restauracoes', async (req, res) => {
   }
 });
 
-// Consultar histórico de vendas e restauros com JOINs
+// Consultar histórico
 app.get('/api/movimentacoes', async (req, res) => {
   try {
     const vendas = await allSql(`
