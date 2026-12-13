@@ -1,17 +1,6 @@
 # Ateliê de Arte — Sistema de Banco de Dados
 
-Aplicação web full-stack desenvolvida em **Node.js**, **Express** e **SQLite** para gerenciar artistas, clientes, obras de arte, vendas e restaurações de um ateliê/galeria, acompanhada de modelagem conceitual e lógica alinhada à notação do brModelo.
-
----
-
-## Modelo de Dados e Regras de Negócio
-
-O projeto segue a leitura cruzada de cardinalidades do brModelo, sem chaves estrangeiras no diagrama conceitual e com referências explícitas no modelo lógico:
-
-* **`Artista (1,1) — cria — (1,n) Obra`:** toda obra possui um artista responsável (`id_artista` obrigatório em `Obra`).
-* **`Cliente (1,1) — realiza — (1,n) Venda`:** toda venda é feita por um cliente (`id_cliente` obrigatório em `Venda`).
-* **`Obra (1,n) — inclue — (0,1) Venda`:** cada venda pode incluir uma ou mais obras, e cada obra pode estar vinculada a no máximo uma venda (`id_venda` em `Obra`, permitindo `NULL` enquanto não vendida).
-* **`Obra (1,1) — passa por — (0,n) Restauracao`:** cada registro de restauração pertence a uma obra (`id_obra` em `Restauracao`), e uma obra pode passar por zero ou várias restaurações.
+Aplicação web full-stack desenvolvida em **Node.js**, **Express** e **SQLite** para gerenciar artistas, clientes, obras de arte, vendas e restaurações de um ateliê de arte.
 
 ---
 
