@@ -6,8 +6,8 @@ Aplicação web full-stack desenvolvida em **Node.js**, **Express** e **SQLite**
 
 ## Estrutura do Projeto
 
-* `schema.sql` — Definição das tabelas (`Artista`, `Cliente`, `Venda`, `Obra`, `Restauracao`), chaves primárias, chaves estrangeiras e `PRAGMA foreign_keys = ON`.
-* `seed.sql` — Carga inicial de dados de exemplo para artistas, clientes, obras, vendas e restaurações.
+* `schema.sql` — Definição das tabelas (`Obra`, `Artista`, `Cliente`, `Venda`, `Restauracao`), chaves primárias, chaves estrangeiras e `PRAGMA foreign_keys = ON`.
+* `seed.sql` — Carga inicial de dados de exemplo para obras, artistas, clientes, vendas e restaurações.
 * `setup.js` — Script para recriar (`atelie.db`) e popular o banco de dados do zero a partir de `schema.sql` e `seed.sql`.
 * `server.js` — Servidor Express e API REST conectada ao SQLite (`atelie.db`).
 * `atelie.db` — Base de dados utilizada no sistema.
