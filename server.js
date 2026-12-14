@@ -67,9 +67,10 @@ app.get('/api/apoio', async (req, res) => {
 app.post('/api/artistas', async (req, res) => {
   try {
     const nome = (req.body.nome || '').trim();
-    const contato = (req.body.contato || '').trim();
-    if (!nome || !contato) {
-      return res.status(400).json({ erro: 'Nome e contato são obrigatórios.' });
+    const contatoLimpo = (req.body.contato || '').trim();
+    const contato = contatoLimpo ? contatoLimpo : null;
+    if (!nome) {
+      return res.status(400).json({ erro: 'Nome é obrigatório.' });
     }
 
     const result = await runSql(
